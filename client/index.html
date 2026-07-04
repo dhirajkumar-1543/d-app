@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Stellar White Belt Payment dApp</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/stellar-sdk/13.3.0/stellar-sdk.min.js"
+    ></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="Stellar White Belt dApp home">
+        <span class="brand-mark">S</span>
+        <span>StellarPay Testnet</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary navigation">
+        <a href="https://freighter.app/" target="_blank" rel="noreferrer">
+          Freighter
+        </a>
+        <a
+          href="https://stellar.expert/explorer/testnet"
+          target="_blank"
+          rel="noreferrer"
+        >
+          Explorer
+        </a>
+      </nav>
+    </header>
+
+    <main class="app-shell">
+      <section class="wallet-panel" aria-labelledby="app-title">
+        <div class="title-row">
+          <div>
+            <p class="eyebrow">Stellar Testnet</p>
+            <h1 id="app-title">White Belt Payment dApp</h1>
+          </div>
+          <span id="network-pill" class="network-pill">TESTNET</span>
+        </div>
+
+        <div id="wallet-empty" class="connect-state">
+          <p>
+            Connect Freighter to view your testnet XLM balance and send a
+            payment.
+          </p>
+          <button id="connect-btn" class="primary-btn" type="button">
+            Connect Freighter
+          </button>
+          <a
+            class="helper-link"
+            href="https://freighter.app/"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Install Freighter
+          </a>
+        </div>
+
+        <div id="wallet-ready" class="wallet-ready hidden">
+          <div class="balance-grid">
+            <div>
+              <span class="label">Wallet</span>
+              <strong id="public-key" class="public-key">-</strong>
+            </div>
+            <div>
+              <span class="label">XLM balance</span>
+              <strong id="balance" class="balance">0.0000000</strong>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button id="refresh-btn" class="secondary-btn" type="button">
+              Refresh Balance
+            </button>
+            <button id="fund-btn" class="secondary-btn" type="button">
+              Fund Testnet Wallet
+            </button>
+            <button id="disconnect-btn" class="ghost-btn" type="button">
+              Disconnect
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="payment-panel" aria-labelledby="payment-title">
+        <h2 id="payment-title">Send XLM</h2>
+        <form id="payment-form" class="payment-form">
+          <label>
+            Recipient public key
+            <input
+              id="destination"
+              name="destination"
+              autocomplete="off"
+              placeholder="G..."
+              required
+            />
+          </label>
+
+          <label>
+            Amount
+            <input
+              id="amount"
+              name="amount"
+              inputmode="decimal"
+              min="0.0000001"
+              step="0.0000001"
+              placeholder="10"
+              required
+              type="number"
+            />
+          </label>
+
+          <label>
+            Memo (optional)
+            <input
+              id="memo"
+              name="memo"
+              maxlength="28"
+              placeholder="White Belt"
+            />
+          </label>
+
+          <button id="send-btn" class="primary-btn" type="submit" disabled>
+            Send Testnet XLM
+          </button>
+        </form>
+      </section>
+
+      <section id="status-card" class="status-card" aria-live="polite">
+        <span id="status-label" class="status-label">Ready</span>
+        <p id="status-message">
+          Connect a testnet wallet to begin. Transactions use Stellar testnet
+          only.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built for Stellar Level 1 White Belt on testnet.</p>
+      <p>Use testnet XLM only. No real funds are sent.</p>
+    </footer>
+  </body>
+</html>

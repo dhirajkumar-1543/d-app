@@ -1,0 +1,19 @@
+{
+  "name": "stellar-white-belt-dapp",
+  "version": "1.0.0",
+  "description": "A Stellar testnet payment dApp for the Level 1 White Belt challenge.",
+  "private": true,
+  "scripts": {
+    "dev": "node server/dev.js",
+    "start": "node server/server.js",
+    "check": "node --check client/app.js && node --check server/server.js && node --check server/dev.js"
+  },
+  "keywords": [
+    "stellar",
+    "freighter",
+    "testnet",
+    "xlm",
+    "dapp"
+  ],
+  "license": "MIT"
+}
