@@ -17,12 +17,28 @@ funding a testnet wallet, and sending XLM payments.
 
 ## Requirements Checklist
 
-- Wallet setup: Freighter wallet and Stellar testnet
-- Wallet connection: connect and disconnect buttons
-- Balance handling: fetch and display connected wallet XLM balance
-- Transaction flow: send testnet XLM to any valid public key
-- Feedback: success or failure message with transaction hash on success
-- Error handling: missing wallet, unfunded account, invalid address, failed send
+- [x] Wallet setup: Freighter wallet and Stellar testnet
+- [x] Wallet connection: connect and disconnect buttons
+- [x] Balance handling: fetch and display connected wallet XLM balance
+- [x] Transaction flow: send testnet XLM to any valid public key
+- [x] Feedback: success or failure message with transaction hash on success
+- [x] Error handling: missing wallet, unfunded account, invalid address, failed send
+
+## Screenshots
+
+Current full-page UI screenshot:
+
+![Full-page screenshot](./screenshots/full-page.png)
+
+Required submission screenshots to capture after connecting Freighter:
+
+- Wallet connected state
+- XLM balance displayed
+- Successful testnet transaction with hash or confirmation message
+
+These states depend on the Freighter browser extension, so capture them from
+`http://localhost:5173` after connecting a testnet wallet and sending a small
+testnet payment.
 
 ## Run Locally
 
